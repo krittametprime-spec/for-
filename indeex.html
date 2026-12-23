@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Love - ม่อน ❤️ แก้ม</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: sans-serif;
+  background:
+    radial-gradient(circle at 10% 20%,#28664f,transparent 40%),
+    linear-gradient(135deg,#092e27,#174b3c,#7c1f36);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 100px 0 35px;
+  overflow-x: hidden;
+}
+
+/* ไฟคริสต์มาสด้านบน */
+.lights {
+  position: fixed;
+  top: 25px;
+  width: 100%;
+  text-align: center;
+  font-size: 25px;
+  z-index: 5;
+  animation: blink 1s infinite alternate;
+}
+
+@keyframes blink {
+  from {opacity:.5}
+  to {opacity:1}
+}
+
+/* หิมะ */
+.snow {
+  position: fixed;
+  top: -30px;
+  color: white;
+  pointer-events: none;
+  z-index: 1;
+  animation: snowfall linear forwards;
+}
+
+@keyframes snowfall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ของตกแต่ง */
+.deco {
+  position: fixed;
+  font-size: 35px;
+  pointer-events: none;
+  z-index: 0;
+  animation: float 2s infinite alternate;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-15px) rotate(12deg);
+  }
+}
+
+.d1 {top:15%;left:3%}
+.d2 {top:25%;right:3%}
+.d3 {bottom:12%;left:4%}
+.d4 {bottom:15%;right:4%}
+.d5 {top:50%;left:2%}
+.d6 {top:55%;right:2%}
+
+/* การ์ด */
+.card {
+  background: rgba(255,255,255,.97);
+  width: 90%;
+  max-width: 420px;
+  padding: 28px 20px;
+  border: 4px solid #e9c46a;
+  border-radius: 28px;
+  text-align: center;
+  box-shadow: 0 0 35px #fff2bd66;
+  position: relative;
+  z-index: 3;
+  animation: appear .7s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity:0;
+    transform:scale(.9);
+  }
+  to {
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+h1 {
+  color:#bd3348;
+}
+
+p {
+  color:#77515a;
+  line-height:1.9;
+}
+
+.emoji {
+  font-size:55px;
+}
+
+.tree {
+  font-size:55px;
+  animation:sway 2s infinite alternate;
+}
+
+@keyframes sway {
+  to {transform:rotate(8deg)}
+}
+
+.gift {
+  font-size:45px;
+  animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce {
+  to {transform:translateY(-10px)}
+}
+
+/* รูปภาพ */
+.photo {
+  width:100%;
+  max-height:350px;
+  object-fit:cover;
+  border:4px solid #e9c46a;
+  border-radius:16px;
+  margin:12px auto;
+  display:block;
+}
+
+.contract-photo {
+  width:100%;
+  height:auto;
+  border:4px solid #d6ad55;
+  border-radius:12px;
+  margin:15px auto;
+  display:block;
+}
+
+.photo-frame {
+  padding:10px;
+  background:#fff0f5;
+  border:2px solid #e9c46a;
+  border-radius:18px;
+  margin:15px 0;
+}
+
+/* ปุ่ม */
+button {
+  border:none;
+  border-radius:30px;
+  padding:13px 20px;
+  font-size:16px;
+  cursor:pointer;
+  transition:all .3s ease;
+  margin:6px;
+}
+
+button:active {
+  transform:scale(.95);
+}
+
+#yes {
+  background:#c62843;
+  color:white;
+  position:relative;
+  z-index:4;
+}
+
+#no {
+  background:#e6f0e7;
+  color:#38664b;
+}
+
+.main-btn {
+  background:#c62843;
+  color:white;
+}
+
+.back-btn {
+  background:#f5dce5;
+  color:#a52b55;
+  border:2px solid #e9a9c2;
+}
+
+/* ปุ่มเลือกคำตอบรัก */
+.love-question {
+  margin:20px 0;
+}
+
+.choice-btn {
+  background:linear-gradient(135deg,#ff8fab,#e83e8c);
+  color:white;
+  min-width:110px;
+  box-shadow:0 4px 12px #e83e8c55;
+}
+
+.choice-btn:hover {
+  transform:scale(1.08);
+}
+
+/* กล่องคำถามขอเป็นแฟน */
+#proposalBox {
+  display:none;
+  margin-top:20px;
+}
+
+#proposalBox.show {
+  display:block;
+  animation:appear .8s ease;
+}
+
+/* ซ่อนหน้าที่ไม่ได้ใช้งาน */
+#result,#promise,#lovePage {
+  display:none;
+}
+
+#promise {
+  max-height:82vh;
+  overflow-y:auto;
+}
+
+/* ปุ่มเพลง */
+.music-btn {
+  position:fixed;
+  bottom:15px;
+  right:12px;
+  z-index:110;
+  background:#c62843;
+  color:white;
+  border:2px solid #e9c46a;
+  padding:10px 15px;
+  font-size:14px;
+}
+
+/* หน้าจอมืด */
+#darkScreen {
+  position:fixed;
+  inset:0;
+  background:#000;
+  opacity:0;
+  pointer-events:none;
+  z-index:100;
+  transition:opacity 2s ease;
+}
+
+#darkScreen.active {
+  opacity:1;
+}
+
+/* หัวใจลอย */
+.heart {
+  position:fixed;
+  bottom:-30px;
+  animation:heartFloat 6s linear forwards;
+  pointer-events:none;
+  z-index:2;
+}
+
+@keyframes heartFloat {
+  to {
+    transform:translateY(-110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* หน้าสุดท้ายสีชมพู */
+#lovePage {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:20;
+  background:linear-gradient(
+    135deg,
+    #ffe0ed,
+    #ffc1dc,
+    #ff9ecb,
+    #ffd6e8
+  );
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:25px;
+  overflow-y:auto;
+}
+
+#lovePage.show {
+  display:flex;
+  animation:appear .8s ease;
+}
+
+.love-title {
+  color:#e83e8c;
+  font-size:clamp(38px,9vw,65px);
+  font-style:italic;
+  font-family:Georgia,serif;
+  text-shadow:2px 3px 10px #ffffff;
+  line-height:1.5;
+  animation:lovePulse 2s infinite alternate;
+}
+
+.love-subtitle {
+  color:#d63384;
+  font-size:20px;
+  font-style:italic;
+}
+
+.love-heart {
+  font-size:65px;
+  animation:bounce 1s infinite alternate;
+}
+
+@keyframes lovePulse {
+  from {transform:scale(1)}
+  to {transform:scale(1.08)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ไฟคริสต์มาส -->
+<div class="lights">
+  🔴 🟡 🟢 ✨ 🔴 🟡 🟢
+</div>
+
+<!-- ของตกแต่ง -->
+<div class="deco d1">🎄</div>
+<div class="deco d2">🎁</div>
+<div class="deco d3">🧸</div>
+<div class="deco d4">🎅🏻</div>
+<div class="deco d5">🔔</div>
+<div class="deco d6">🍬</div>
+
+<!-- เพลง -->
+<audio id="santaMusic" loop preload="auto">
+  <source src="music/santa.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="loveMusic" loop preload="auto">
+  <source src="music/love.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+  🎵 เปิดเพลง
+</button>
+
+<div id="darkScreen"></div>
+
+<!-- ================= หน้าแรก ================= -->
+
+<div class="card" id="main">
+
+  <div class="tree">🎄</div>
+  <div class="emoji">🎅🏻🎁💗</div>
+
+  <h1>Merry Christmas!</h1>
+
+  <p>
+    ของขวัญคริสต์มาสปีนี้<br>
+    I มีคำถามอยากถาม U ให้ด้วยย 🥺
+  </p>
+
+  <img
+    src="images/ลั่น.jpg"
+    class="photo"
+    alt="รูปพิเศษ"
+  >
+
+  <div class="gift">🎁 🎀 🎁</div>
+
+  <!-- คำถามแรก -->
+  <div class="love-question" id="loveQuestion">
+
+    <h1>Do u love me? 🥺💗</h1>
+
+    <p>
+      ตอบมาให้ชื่นใจหน่อยยย
+    </p>
+
+    <button class="choice-btn" onclick="chooseLove('รักก 💗')">
+      รักก 💗
+    </button>
+
+    <button class="choice-btn" onclick="chooseLove('รักมากกก 💖')">
+      รักมากกก 💖
+    </button>
+
+  </div>
+
+  <!-- ข้อความที่จะแสดงหลังกดเลือก -->
+  <div id="proposalBox">
+
+    <h1>เป็นแฟนกันนะจ๊ะะ? 💕</h1>
+
+    <p id="loveAnswer"></p>
+
+    <p>
+      จะขอรอบสุดท้ายและะ<br>
+      คริสต์มาสปีนี้ตื่นเต้นดีจัดด ตกลงด้ายและะ 🥺
+    </p>
+
+    <div style="font-size:40px">
+      ⭐ 💗 ⭐
+    </div>
+
+    <button id="yes" onclick="accept()">
+      ตกลงง 💖
+    </button>
+
+    <button id="no" onclick="reject()">
+      คิดก่อนน 🙈
+    </button>
+
+  </div>
+
+  <p>❄️ Made with ผัวสุดหล่ออ ❄️</p>
+
+</div>
+
+<!-- ================= หน้าสอง ================= -->
+
+<div class="card" id="result">
+
+  <div class="emoji">🎅🏻💗</div>
+
+  <h1>Merry Christmas naa</h1>
+
+  <div class="gift">🎁💐🎁</div>
+
+  <h1>เย้!! ในที่สุดก็ตกลงสักที 🥰</h1>
+
+  <p>
+    ขอบคุณที่ตอบตกลงนะจ๊ะะะ<br>
+    เล่นตัวมานานละ ขอสักที แต่ชั้นว่าเราก้เป้นตั้งนานละแค่เธอเล่นตัวรอวันพิเศษจะได้จำง่ายๆ<br>
+    มีหน้าต่อไปอีกก กดอ่านต่อเลยเมียสุดสวยของชั้นน 💕
+  </p>
+
+  <div class="photo-frame">
+
+    <img
+      src="images/รูป2.jpg"
+      class="photo"
+      alt="รูปที่สอง"
+    >
+
+    <img
+      src="images/จุ.jpg"
+      class="photo"
+      alt="รูปที่สาม"
+    >
+
+    <img
+      src="images/สุดท้าย.jpg"
+      class="photo"
+      alt="รูปที่สาม"
+    >
+
+  </div>
+
+  <h2 style="color:#bd3348">
+    ม่อน ❤️ แก้ม
+  </h2>
+
+  <button class="main-btn" onclick="showPromise()">
+    ดูสัญญาของเราาาา 💌
+  </button>
+
+</div>
+
+<!-- ================= หน้าสาม ================= -->
+
+<div class="card" id="promise">
+
+  <div class="emoji">💌🎄</div>
+
+  <h1>สัญญาทะเบียนสมรสของเราา</h1>
+
+  <p>กรุณาทำตามข้อตกลงของเราสองคน ❤️</p>
+
+  <div class="photo-frame">
+
+    <img
+      src="images/couple.webp.jpg"
+      class="photo"
+      alt="รูปม่อนกับแก้ม"
+    >
+
+    <h2 style="color:#bd3348">
+      ม่อน ❤️ แก้ม
+    </h2>
+
+    <p>Our Special Memories</p>
+
+  </div>
+
+  <h2 style="color:#bd3348">
+    📜 หนังสือสัญญาของ us
+  </h2>
+
+  <img
+    src="images/contract.webp.jpg"
+    class="contract-photo"
+    alt="หนังสือสัญญา"
+  >
+
+  <p>
+    เราจะดูแลและใส่ใจกันน 💗<br>
+    จะคอยรับฟังกันและกัน เจอปัญหากะจะช่วยกัน<br>
+    เป็นคู่ชีวิตสร้างความทรงจำดีๆด้วยกัน จับมือเดินไปด้วยกัน
+    ข้างเธอจะมีชั้นเสมอ ต่อจากนี้ขอให้เราทั้งคู่มีความสุขด้วยกันไปนานๆ ได้ทำตามความฝันของตัวเอง ประสบความสำเร้จทุกๆเรื่อง แล้วก้อื่นๆเต้มไปหมด<br>
+    ข้อเตือน เวลาเราทำอะไรก้ขอให้นึกถึงใจกันเยอะๆ เราทั้งคู่โตๆกันและควรไม่ควรรุ้เต้มอก ท้ายนี้รักเมียนะจ๊ะ #กลัวกันเอง
+  </p>
+
+  <h1>ม่อน 💗 แก้ม</h1>
+
+  <div class="emoji">🎁💞🎅🏻</div>
+
+  <p>Merry Christmas ❤️</p>
+
+  <button class="main-btn" onclick="showLovePage()">
+    หน้าสุดท้ายอยู่นี่่่่่ 💗
+  </button>
+
+  <br>
+
+  <button class="back-btn" onclick="goBackToResult()">
+    ⬅️ ย้อนกลับไปหน้าแซนตี่่่
+  </button>
+
+</div>
+
+<!-- ================= หน้าสี่ ================= -->
+
+<div id="lovePage">
+
+  <div class="love-heart">💗</div>
+
+  <h1 class="love-title">
+    รักเมียที่สุดในโลกก
+  </h1>
+
+  <p class="love-subtitle">
+    You are my favorite person forever ❤️
+  </p>
+
+  <div class="photo-frame">
+  <img
+      src="images/รูป1.jpg"
+      class="photo"
+      alt="รูป"
+    >
+    </div>
+
+  <div style="font-size:35px;margin:15px">
+    💕 🌷 💖 🌸 💗
+  </div>
+
+  <p style="color:#d63384;font-style:italic">
+    ขอบคุณที่เข้ามาเป็นความสุขของกันและกันน้าา
+  </p>
+
+  <button class="back-btn" onclick="goBackToPromise()">
+    ⬅️ กลับหน้าสัญญาาา
+  </button>
+
+</div>
+
+<script>
+let count = 0;
+
+const santaMusic = document.getElementById("santaMusic");
+const loveMusic = document.getElementById("loveMusic");
+const musicBtn = document.getElementById("musicBtn");
+const darkScreen = document.getElementById("darkScreen");
+
+let currentMusic = null;
+let fadeTimer = null;
+let switching = false;
+
+/* เลือกคำตอบว่ารัก */
+function chooseLove(answer) {
+
+  document.getElementById("loveQuestion").style.display = "none";
+
+  document.getElementById("loveAnswer").innerHTML =
+    "เธอตอบว่า " + answer + " 🥰";
+
+  document.getElementById("proposalBox").classList.add("show");
+
+}
+
+/* ปุ่มคิดดูก่อน */
+function reject() {
+
+  count++;
+
+  const yes = document.getElementById("yes");
+  const no = document.getElementById("no");
+
+  yes.style.transform =
+    `scale(${Math.min(1 + count * 0.25, 2.5)})`;
+
+  no.style.transform =
+    `scale(${Math.max(1 - count * 0.13, 0)})`;
+
+  if (count >= 7) {
+    no.style.display = "none";
+  }
+
+}
+
+/* กดตกลง */
+async function accept() {
+
+  if (switching) return;
+
+  switching = true;
+
+  document.getElementById("yes").disabled = true;
+
+  darkScreen.classList.add("active");
+
+  clearInterval(fadeTimer);
+  fadeTimer = null;
+
+  // หยุดเพลงที่สองไว้ก่อน
+  loveMusic.pause();
+  loveMusic.currentTime = 0;
+
+  // ลดเสียงเพลงแรกภายใน 2 วินาที
+  if (!santaMusic.paused) {
+
+    const startVolume = santaMusic.volume;
+    const fadeDuration = 2000;
+    const startTime = Date.now();
+
+    await new Promise((resolve) => {
+
+      fadeTimer = setInterval(() => {
+
+        const progress = Math.min(
+          (Date.now() - startTime) / fadeDuration,
+          1
+        );
+
+        santaMusic.volume = Math.max(
+          0,
+          startVolume * (1 - progress)
+        );
+
+        if (progress >= 1) {
+
+          clearInterval(fadeTimer);
+          fadeTimer = null;
+          resolve();
+
+        }
+
+      }, 25);
+
+    });
+
+  } else {
+
+    await new Promise(resolve =>
+      setTimeout(resolve, 2000)
+    );
+
+  }
+
+  // หยุดเพลงแรกให้สนิท
+  santaMusic.pause();
+  santaMusic.currentTime = 0;
+  santaMusic.volume = 0.5;
+
+  // จากนั้นจึงเปิดเพลงที่สอง
+  try {
+
+    loveMusic.currentTime = 0;
+    loveMusic.volume = 0.7;
+
+    await loveMusic.play();
+
+    currentMusic = loveMusic;
+    musicBtn.innerHTML = "🔊 ปิดเพลง";
+
+  } catch (error) {
+
+    currentMusic = loveMusic;
+    musicBtn.innerHTML = "🎵 กดเปิดเพลง";
+
+  }
+
+  // เปลี่ยนไปหน้าสอง
+  document.getElementById("main").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  darkScreen.classList.remove("active");
+
+  window.scrollTo(0, 0);
+
+  switching = false;
+
+}
+
+/* เปิดและปิดเพลง */
+async function toggleMusic() {
+
+  if (switching) return;
+
+  const music = currentMusic || santaMusic;
+
+  if (!music.paused) {
+
+    music.pause();
+    musicBtn.innerHTML = "🎵 เปิดเพลง";
+    return;
+
+  }
+
+  try {
+
+    // ปิดอีกเพลงก่อนเสมอ
+    if (music === santaMusic) {
+      loveMusic.pause();
+    } else {
+      santaMusic.pause();
+    }
+
+    await music.play();
+
+    currentMusic = music;
+    musicBtn.innerHTML = "🔊 ปิดเพลง";
+
+  } catch (error) {
+
+    musicBtn.innerHTML = "🎵 ลองเปิดอีกครั้ง";
+
+  }
+
+}
+
+/* ไปหน้าสัญญา */
+function showPromise() {
+
+  document.getElementById("result").style.display = "none";
+
+  document.getElementById("promise").style.display = "block";
+
+  window.scrollTo(0, 0);
+
+}
+
+/* ไปหน้าข้อความสุดท้าย */
+function showLovePage() {
+
+  document.getElementById("promise").style.display = "none";
+
+  document.getElementById("lovePage").classList.add("show");
+
+  window.scrollTo(0, 0);
+
+}
+
+/* หน้าสามย้อนกลับไปหน้าสอง */
+function goBackToResult() {
+
+  document.getElementById("promise").style.display = "none";
+
+  document.getElementById("result").style.display = "block";
+
+  window.scrollTo(0, 0);
+
+}
+
+/* หน้าสี่ย้อนกลับไปหน้าสาม */
+function goBackToPromise() {
+
+  document.getElementById("lovePage").classList.remove("show");
+
+  document.getElementById("promise").style.display = "block";
+
+  window.scrollTo(0, 0);
+
+}
+
+/* หน้าสี่ย้อนกลับไปหน้าสอง */
+function goBackToResultFromLove() {
+
+  document.getElementById("lovePage").classList.remove("show");
+
+  document.getElementById("promise").style.display = "none";
+
+  document.getElementById("result").style.display = "block";
+
+  window.scrollTo(0, 0);
+
+}
+
+/* หิมะตก */
+setInterval(() => {
+
+  const s = document.createElement("div");
+
+  s.className = "snow";
+
+  s.innerText = ["❄", "❅", "❆"][
+    Math.floor(Math.random() * 3)
+  ];
+
+  s.style.left = Math.random() * 100 + "vw";
+
+  s.style.fontSize =
+    (12 + Math.random() * 20) + "px";
+
+  s.style.animationDuration =
+    (4 + Math.random() * 5) + "s";
+
+  document.body.appendChild(s);
+
+  setTimeout(() => s.remove(), 9000);
+
+}, 180);
+
+/* หัวใจและของขวัญลอย */
+setInterval(() => {
+
+  const h = document.createElement("div");
+
+  h.className = "heart";
+
+  h.innerText = ["💗", "💕", "🎁", "❄️", "✨", "🔔"][
+    Math.floor(Math.random() * 6)
+  ];
+
+  h.style.left = Math.random() * 100 + "vw";
+
+  h.style.fontSize = "24px";
+
+  document.body.appendChild(h);
+
+  setTimeout(() => h.remove(), 6000);
+
+}, 600);
+
+</script>
+
+</body>
+</html>
